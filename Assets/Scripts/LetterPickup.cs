@@ -3,7 +3,7 @@ using UnityEngine;
 // Carta no mundo (prefab "Letter").
 // - Carteiro encosta: coleta (se tiver slot livre).
 // - Carta no chão (dropada) + cachorro encosta: carta some e perde pontos.
-[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Rigidbody))]
 public class LetterPickup : MonoBehaviour
 {
     [SerializeField] private LetterData data;
@@ -36,10 +36,10 @@ public class LetterPickup : MonoBehaviour
         if (sr != null) sr.sprite = data.Icon;
     }
 
-    private void OnCollisionEnter2D(Collision2D collision) { HandleContact(collision); }
-    private void OnCollisionStay2D(Collision2D collision) { HandleContact(collision); }
+    private void OnCollisionEnter(Collision collision) { HandleContact(collision); }
+    private void OnCollisionStay(Collision collision) { HandleContact(collision); }
 
-    private void HandleContact(Collision2D collision)
+    private void HandleContact(Collision collision)
     {
         float age = Time.time - spawnTime;
 

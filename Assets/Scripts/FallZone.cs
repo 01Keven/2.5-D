@@ -1,17 +1,18 @@
 using UnityEngine;
 
-// Área (Is Trigger) embaixo do mapa. Quem cair nela volta ao início.
-[RequireComponent(typeof(Collider2D))]
+// Área (Is Trigger) bem embaixo do mapa. Quem cair nela volta ao início.
+// Serve de "rede de segurança" caso o carteiro escape do cenário (ou caia em um buraco/lago).
+[RequireComponent(typeof(Collider))]
 public class FallZone : MonoBehaviour
 {
     [SerializeField] private int fallPenalty = 5;
 
     private void Reset()
     {
-        GetComponent<Collider2D>().isTrigger = true;
+        GetComponent<Collider>().isTrigger = true;
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter(Collider other)
     {
         PlayerController player = other.GetComponentInParent<PlayerController>();
         if (player != null)
@@ -22,7 +23,7 @@ public class FallZone : MonoBehaviour
             return;
         }
 
-        if (other.GetComponentInParent<DogEnemy>() != null)
-            Destroy(other.GetComponentInParent<DogEnemy>().gameObject);
+        DogEnemy dog = other.GetComponentInParent<DogEnemy>();
+        if (dog != null) Destroy(dog.gameObject);
     }
 }

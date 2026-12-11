@@ -60,13 +60,17 @@ public class InventorySystem : MonoBehaviour
         letters.RemoveAt(last);
         OnChanged?.Invoke();
 
-        GameObject go = Instantiate(letterPrefab, position + Vector3.up * 0.5f, Quaternion.identity);
+        GameObject go = Instantiate(letterPrefab, position + Vector3.up * 0.8f, Quaternion.identity);
 
         LetterPickup pickup = go.GetComponent<LetterPickup>();
         if (pickup != null) pickup.Setup(letter, true);
 
-        Rigidbody2D rb = go.GetComponent<Rigidbody2D>();
+        // A carta salta um pouco para um lado qualquer do chão.
+        Rigidbody rb = go.GetComponent<Rigidbody>();
         if (rb != null)
-            rb.AddForce(new Vector2(UnityEngine.Random.Range(-2f, 2f), 4f), ForceMode2D.Impulse);
+        {
+            Vector3 kick = new Vector3(UnityEngine.Random.Range(-2f, 2f), 4f, UnityEngine.Random.Range(-2f, 2f));
+            rb.AddForce(kick, ForceMode.VelocityChange);
+        }
     }
 }

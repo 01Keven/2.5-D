@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 // Funciona tanto com o New Input System quanto com o Input Manager antigo.
 public static class GameInput
 {
+    // A/D ou setas esquerda/direita
     public static float Horizontal()
     {
 #if ENABLE_INPUT_SYSTEM
@@ -21,14 +22,25 @@ public static class GameInput
 #endif
     }
 
-    public static bool JumpDown()
+    // NOVO: W/S ou setas cima/baixo (andar "para o fundo" e "para a frente" da tela)
+    public static float Vertical()
     {
 #if ENABLE_INPUT_SYSTEM
         Keyboard k = Keyboard.current;
-        return k != null && (k.spaceKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame || k.upArrowKey.wasPressedThisFrame);
+        if (k == null) return 0f;
+        float v = 0f;
+        if (k.sKey.isPressed || k.downArrowKey.isPressed) v -= 1f;
+        if (k.wKey.isPressed || k.upArrowKey.isPressed) v += 1f;
+        return v;
 #else
-        return Input.GetButtonDown("Jump");
+        return Input.GetAxisRaw("Vertical");
 #endif
+    }
+
+    // NOVO: movimento completo (x = esquerda/direita, y = fundo/frente)
+    public static Vector2 Move()
+    {
+        return new Vector2(Horizontal(), Vertical());
     }
 
     public static bool InteractDown()

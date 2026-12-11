@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 300
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -105,20 +105,86 @@ TextureImporter:
       name: spriteSheet_carteiro_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1414
-        height: 2000
+        x: 233
+        y: 1111
+        width: 387
+        height: 594
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7bd83c0b1b904650800000000000000
+      spriteID: 2521b1271c46ec34fa1cbf8fc5bd4813
       internalID: 6215138026242759549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spriteSheet_carteiro_1
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 1112
+        width: 389
+        height: 552
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8655eb1aa73533c488cd245b5a2424b1
+      internalID: -1946965054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spriteSheet_carteiro_2
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 251
+        width: 387
+        height: 559
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7cf5c05a0cfe8e44939e9b50c1ffdeb
+      internalID: 2019729861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spriteSheet_carteiro_3
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 251
+        width: 387
+        height: 652
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f676530b4754069419cba85564244ac8
+      internalID: -66878405
       vertices: []
       indices: 
       edges: []
@@ -127,7 +193,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3887617caf211a1438edcb02b79d5a21
     internalID: 0
     vertices: []
     indices: 
@@ -135,9 +201,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceOnImport
+        value: True
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":true,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":165.0,"y":207.0},"gridSpritePadding":{"x":339.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       spriteSheet_carteiro_0: 6215138026242759549
+      spriteSheet_carteiro_1: -1946965054
+      spriteSheet_carteiro_2: 2019729861
+      spriteSheet_carteiro_3: -66878405
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

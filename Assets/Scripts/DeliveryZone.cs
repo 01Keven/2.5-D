@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Área (Is Trigger) na porta da casa. Aperte E dentro dela para entregar a carta.
-[RequireComponent(typeof(Collider2D))]
+[RequireComponent(typeof(Collider))]
 public class DeliveryZone : MonoBehaviour
 {
     [SerializeField] private string houseId = "Casa_01"; // igual ao destinationId da LetterData
@@ -10,17 +10,17 @@ public class DeliveryZone : MonoBehaviour
 
     private void Reset()
     {
-        GetComponent<Collider2D>().isTrigger = true;
+        GetComponent<Collider>().isTrigger = true;
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.GetComponentInParent<PlayerController>() == null) return;
         playerInside = true;
         if (UIManager.Instance != null) UIManager.Instance.ShowPrompt("[E] Entregar carta");
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit(Collider other)
     {
         if (other.GetComponentInParent<PlayerController>() == null) return;
         playerInside = false;

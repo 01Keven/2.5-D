@@ -1,8 +1,8 @@
 using UnityEngine;
 
-// Cachorro caramelo: patrulha, persegue o carteiro e derruba a carta.
-// Vai em cada cachorro (prefab "Dog").
-[RequireComponent(typeof(Rigidbody2D))]
+// Cachorro caramelo: patrulha, persegue o carteiro (no plano do chão) e derruba a carta.
+// Vai em cada cachorro (prefab "Dog"). A origem do objeto fica nos PÉS do cachorro.
+[RequireComponent(typeof(Rigidbody))]
 public class DogEnemy : MonoBehaviour
 {
     [Header("Velocidades")]
@@ -10,6 +10,7 @@ public class DogEnemy : MonoBehaviour
     [SerializeField] private float chaseSpeed = 4.5f;   // menor que a do carteiro (6)
 
     [Header("Patrulha e detecção")]
+    [SerializeField] private Vector3 patrolDirection = Vector3.right; // eixo de ida e volta (no chão)
     [SerializeField] private float patrolDistance = 3f;
     [SerializeField] private float detectRange = 7f;
     [SerializeField] private float loseInterestRange = 10f;
@@ -17,18 +18,23 @@ public class DogEnemy : MonoBehaviour
     [Header("Ataque")]
     [SerializeField] private float attackCooldown = 1.5f;
 
-    [Header("Borda de plataforma")]
-    [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private float ledgeCheckOffsetX = 0.6f;
-    [SerializeField] private float ledgeCheckDistance = 1.2f;
+    [Header("Obstáculos (casas, cercas)")]
+    [SerializeField] private LayerMask obstacleLayer;          // layer "Obstacle". Vazio = não checa.
+    [SerializeField] private float obstacleCheckDistance = 0.8f;
 
-    [Header("Visual")]
+    [Header("Bordas (água, buracos) - opcional")]
+    [SerializeField] private LayerMask groundLayer;            // layer "Ground". Vazio = não checa.
+    [SerializeField] private float ledgeCheckOffset = 0.6f;
+    [SerializeField] private float ledgeCheckDistance = 1.5f;
+
+    [Header("Visual (sprite 2D)")]
     [SerializeField] private Transform visual;
-    [SerializeField] private bool use3DModel = false;
+    [SerializeField] private bool spriteFacesRight = true;
 
-    private Rigidbody2D rb;
+    private Rigidbody rb;
     private Transform target;
-    private float startX;
+    private Vector3 startPos;
+    private Vector3 patrolAxis;
     private int patrolDir = 1;
     private bool chasing;
     private float nextAttackTime;
@@ -36,15 +42,20 @@ public class DogEnemy : MonoBehaviour
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        startX = transform.position.x;
+        rb = GetComponent<Rigidbody>();
+        startPos = transform.position;
+
+        patrolAxis = patrolDirection;
+        patrolAxis.y = 0f;
+        patrolAxis = patrolAxis.sqrMagnitude < 0.0001f ? Vector3.right : patrolAxis.normalized;
+
         Transform v = visual != null ? visual : transform;
         visualStartScale = v.localScale;
     }
 
     private void Start()
     {
-        PlayerController player = FindFirstObjectByType<PlayerController>();
+        PlayerController player = FindAnyObjectByType<PlayerController>();
         if (player != null) target = player.transform;
     }
 
@@ -52,51 +63,77 @@ public class DogEnemy : MonoBehaviour
     {
         if (target == null) return;
 
-        float dist = Vector2.Distance(transform.position, target.position);
+        Vector3 toTarget = target.position - transform.position;
+        toTarget.y = 0f;
+        float dist = toTarget.magnitude;
+
         if (!chasing && dist <= detectRange) chasing = true;
         else if (chasing && dist > loseInterestRange) chasing = false;
 
-        float dir;
+        Vector3 dir;
         float speed;
 
         if (chasing)
         {
-            dir = Mathf.Sign(target.position.x - transform.position.x);
-            speed = GroundAhead(dir) ? chaseSpeed : 0f; // não cai da plataforma
+            dir = dist > 0.01f ? toTarget / dist : Vector3.zero;
+            speed = CanMove(dir) ? chaseSpeed : 0f; // não cai da borda nem encosta na parede
         }
         else
         {
-            if (transform.position.x > startX + patrolDistance) patrolDir = -1;
-            else if (transform.position.x < startX - patrolDistance) patrolDir = 1;
-            if (!GroundAhead(patrolDir)) patrolDir = -patrolDir;
+            float along = Vector3.Dot(transform.position - startPos, patrolAxis);
+            if (along > patrolDistance) patrolDir = -1;
+            else if (along < -patrolDistance) patrolDir = 1;
 
-            dir = patrolDir;
+            dir = patrolAxis * patrolDir;
+            if (!CanMove(dir))
+            {
+                patrolDir = -patrolDir;
+                dir = -dir;
+            }
             speed = patrolSpeed;
         }
 
-        rb.linearVelocity = new Vector2(dir * speed, rb.linearVelocity.y);
-        Face(dir);
+        rb.linearVelocity = new Vector3(dir.x * speed, rb.linearVelocity.y, dir.z * speed);
+        if (dir.sqrMagnitude > 0.01f) Face(dir);
     }
 
-    private bool GroundAhead(float dir)
+    private bool CanMove(Vector3 dir)
     {
-        Vector2 origin = (Vector2)transform.position + new Vector2(dir * ledgeCheckOffsetX, 0f);
-        return Physics2D.Raycast(origin, Vector2.down, ledgeCheckDistance, groundLayer);
+        if (dir.sqrMagnitude < 0.0001f) return true;
+
+        // Parede / casa / cerca à frente?
+        if (obstacleLayer.value != 0)
+        {
+            Vector3 o = transform.position + Vector3.up * 0.3f;
+            if (Physics.Raycast(o, dir, obstacleCheckDistance, obstacleLayer, QueryTriggerInteraction.Ignore))
+                return false;
+        }
+
+        // Chão à frente? (evita cair em água/buraco)
+        if (groundLayer.value != 0)
+        {
+            Vector3 o = transform.position + dir * ledgeCheckOffset + Vector3.up * 0.5f;
+            if (!Physics.Raycast(o, Vector3.down, ledgeCheckDistance, groundLayer, QueryTriggerInteraction.Ignore))
+                return false;
+        }
+
+        return true;
     }
 
-    private void Face(float dir)
+    private void Face(Vector3 worldDir)
     {
+        float side = BillboardSprite.ScreenSign(worldDir);
+        if (Mathf.Abs(side) < 0.05f) return;
+
+        float sign = Mathf.Sign(side) * (spriteFacesRight ? 1f : -1f);
         Transform v = visual != null ? visual : transform;
-        if (use3DModel)
-            v.localRotation = Quaternion.Euler(0f, dir > 0f ? 90f : -90f, 0f);
-        else
-            v.localScale = new Vector3(Mathf.Abs(visualStartScale.x) * Mathf.Sign(dir), visualStartScale.y, visualStartScale.z);
+        v.localScale = new Vector3(Mathf.Abs(visualStartScale.x) * sign, visualStartScale.y, visualStartScale.z);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision) { TryAttack(collision); }
-    private void OnCollisionStay2D(Collision2D collision) { TryAttack(collision); }
+    private void OnCollisionEnter(Collision collision) { TryAttack(collision); }
+    private void OnCollisionStay(Collision collision) { TryAttack(collision); }
 
-    private void TryAttack(Collision2D collision)
+    private void TryAttack(Collision collision)
     {
         if (Time.time < nextAttackTime) return;
 
@@ -105,5 +142,19 @@ public class DogEnemy : MonoBehaviour
 
         nextAttackTime = Time.time + attackCooldown;
         player.TakeHit(transform.position);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, detectRange);
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, loseInterestRange);
+
+        Vector3 axis = patrolDirection; axis.y = 0f;
+        axis = axis.sqrMagnitude < 0.0001f ? Vector3.right : axis.normalized;
+        Vector3 center = Application.isPlaying ? startPos : transform.position;
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawLine(center - axis * patrolDistance, center + axis * patrolDistance);
     }
 }
