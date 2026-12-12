@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6043661369464506272}
   - component: {fileID: 7984825279245393420}
   - component: {fileID: 1307024900206832155}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: window (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1183,7 +1183,7 @@ GameObject:
   - component: {fileID: 2880652046276709882}
   - component: {fileID: 7038235140517375665}
   - component: {fileID: 159690734688171201}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1535,7 +1535,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3673103807515214106}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: House
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1576,7 +1576,7 @@ GameObject:
   - component: {fileID: 4226952326396195662}
   - component: {fileID: 904626340565760560}
   - component: {fileID: 5804423196212784184}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2073,7 +2073,7 @@ GameObject:
   - component: {fileID: 6002126278128892828}
   - component: {fileID: 810411425830903405}
   - component: {fileID: 7775410904412515838}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2431,7 +2431,7 @@ GameObject:
   - component: {fileID: 7472974698944901554}
   - component: {fileID: 8659422483335976136}
   - component: {fileID: 4182408897703139945}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3092,7 +3092,7 @@ GameObject:
   - component: {fileID: 3935573966798013390}
   - component: {fileID: 4969423749504918912}
   - component: {fileID: 8563857958083987798}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3449,7 +3449,7 @@ GameObject:
   - component: {fileID: 2225725087622479744}
   - component: {fileID: 6584171539697063827}
   - component: {fileID: 535771121015347756}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3806,7 +3806,7 @@ GameObject:
   - component: {fileID: 8054600840933750365}
   - component: {fileID: 5884335668919525287}
   - component: {fileID: 1659706404331811660}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37905,7 +37905,7 @@ GameObject:
   - component: {fileID: 9012523752117874685}
   - component: {fileID: 6740582084565191817}
   - component: {fileID: 3743259926691529942}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: window
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 300
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -105,12 +105,12 @@ TextureImporter:
       name: spriteSheet_cachorro_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1414
-        height: 2000
+        x: 143
+        y: 1168
+        width: 501
+        height: 460
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -123,11 +123,77 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: spriteSheet_cachorro_1
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 1133
+        width: 484
+        height: 495
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b03be2d45e00ab408281cdf7d447b4f
+      internalID: 466586272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spriteSheet_cachorro_2
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 452
+        width: 527
+        height: 527
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6900464cac9e434c8a07a5bef9e390a
+      internalID: 348860285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spriteSheet_cachorro_3
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 462
+        width: 547
+        height: 496
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0503b2b68ccfd9549bab257218f96d99
+      internalID: -1600379060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f363069d73d707241b3d0d192400a9fd
     internalID: 0
     vertices: []
     indices: 
@@ -138,6 +204,9 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       spriteSheet_cachorro_0: -6410470970389223836
+      spriteSheet_cachorro_1: 466586272
+      spriteSheet_cachorro_2: 348860285
+      spriteSheet_cachorro_3: -1600379060
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
