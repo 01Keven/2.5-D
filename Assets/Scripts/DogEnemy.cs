@@ -39,10 +39,12 @@ public class DogEnemy : MonoBehaviour
     private bool chasing;
     private float nextAttackTime;
     private Vector3 visualStartScale;
+    private SpriteAnimator spriteAnimator;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        spriteAnimator = GetComponentInChildren<SpriteAnimator>();
         startPos = transform.position;
 
         patrolAxis = patrolDirection;
@@ -95,6 +97,9 @@ public class DogEnemy : MonoBehaviour
 
         rb.linearVelocity = new Vector3(dir.x * speed, rb.linearVelocity.y, dir.z * speed);
         if (dir.sqrMagnitude > 0.01f) Face(dir);
+
+        // Animação: corre quando está se movendo, idle quando parado (ex.: na parede).
+        if (spriteAnimator != null) spriteAnimator.SetMoving(speed > 0.01f && dir.sqrMagnitude > 0.01f);
     }
 
     private bool CanMove(Vector3 dir)

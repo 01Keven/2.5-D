@@ -24,12 +24,14 @@ public class PlayerController : MonoBehaviour
     private bool isKnocked;
     private Vector3 spawnPoint;
     private Vector3 visualStartScale;
+    private SpriteAnimator spriteAnimator;
 
     public bool IsInvulnerable { get; private set; }
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        spriteAnimator = GetComponentInChildren<SpriteAnimator>();
         spawnPoint = transform.position;
         Transform v = visual != null ? visual : transform;
         visualStartScale = v.localScale;
@@ -44,6 +46,9 @@ public class PlayerController : MonoBehaviour
         moveDir = canControl ? CameraRelative(GameInput.Move()) : Vector3.zero;
 
         if (moveDir.sqrMagnitude > 0.01f) Face(moveDir);
+
+        // Animação: corre quando está andando, idle quando parado.
+        if (spriteAnimator != null) spriteAnimator.SetMoving(moveDir.sqrMagnitude > 0.01f);
     }
 
     private void FixedUpdate()
