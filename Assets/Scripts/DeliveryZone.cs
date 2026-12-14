@@ -39,8 +39,10 @@ public class DeliveryZone : MonoBehaviour
     {
         if (InventorySystem.Instance.TryDeliver(houseId, out LetterData letter))
         {
-            if (UIManager.Instance != null) UIManager.Instance.ShowMessage("Entrega feita! +" + letter.Points);
-            GameManager.Instance.AddScore(letter.Points);
+            GameManager gm = GameManager.Instance;
+            gm.RegisterDelivery(letter.Points); // pontos + tempo extra
+            if (UIManager.Instance != null)
+                UIManager.Instance.ShowMessage("Entrega feita! +" + letter.Points + " pontos  +" + Mathf.RoundToInt(gm.TimeBonus) + "s");
         }
         else if (UIManager.Instance != null)
         {

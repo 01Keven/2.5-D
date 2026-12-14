@@ -2,19 +2,29 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Controla as regras da run: pontos, tempo, vitória e derrota.
+// Controla as regras da run: pontos, tempo, derrota (e vitória, se o modo infinito estiver desligado).
 // Vai no GameObject "GameManager" da cena Game.
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
     [Header("Regras da run")]
-    [SerializeField] private int targetScore = 100;      // pontos para vencer
-    [SerializeField] private float timeLimit = 120f;     // segundos da run
+    [SerializeField] private int targetScore = 100;      // pontos para vencer (só vale se Endless Mode estiver desmarcado)
+    [SerializeField] private float timeLimit = 60f;      // segundos no começo da run
     [SerializeField] private string menuSceneName = "MainMenu";
 
+    [Header("Modo infinito (run)")]
+    [SerializeField] private bool endlessMode = true;          // sem meta: só acaba quando o tempo zera
+    [SerializeField] private float timeBonusPerDelivery = 8f;  // segundos ganhos a cada entrega
+    [SerializeField] private float maxTime = 90f;              // limite do cronômetro (0 = sem limite)
+
+    private const string BestScoreKey = "BestScore";
+
     public int Score { get; private set; }
+    public int BestScore { get; private set; }
     public int TargetScore => targetScore;
+    public bool IsEndless => endlessMode;
+    public float TimeBonus => timeBonusPerDelivery;
     public float TimeRemaining { get; private set; }
     public bool IsPlaying { get; private set; }
 
@@ -28,6 +38,7 @@ public class GameManager : MonoBehaviour
         Instance = this;
         Time.timeScale = 1f;
         Score = 0;
+        BestScore = PlayerPrefs.GetInt(BestScoreKey, 0);
         TimeRemaining = timeLimit;
         IsPlaying = true;
     }
@@ -50,11 +61,30 @@ public class GameManager : MonoBehaviour
         Score = Mathf.Max(0, Score + amount);
         OnScoreChanged?.Invoke(Score);
 
-        if (Score >= targetScore) Win();
+        if (!endlessMode && Score >= targetScore) Win();
+    }
+
+    // Soma (ou tira, se negativo) segundos do cronômetro.
+    public void AddTime(float seconds)
+    {
+        if (!IsPlaying) return;
+
+        TimeRemaining += seconds;
+        if (maxTime > 0f) TimeRemaining = Mathf.Min(TimeRemaining, maxTime);
+        TimeRemaining = Mathf.Max(0f, TimeRemaining);
+        OnTimeChanged?.Invoke(TimeRemaining);
+    }
+
+    // Chamado pela DeliveryZone: dá os pontos e o tempo extra da entrega.
+    public void RegisterDelivery(int points)
+    {
+        AddScore(points);
+        AddTime(timeBonusPerDelivery);
     }
 
     private void Win()
     {
+        SaveBest();
         IsPlaying = false;
         Time.timeScale = 0f;
         OnWin?.Invoke();
@@ -62,9 +92,20 @@ public class GameManager : MonoBehaviour
 
     private void Lose()
     {
+        SaveBest();
         IsPlaying = false;
         Time.timeScale = 0f;
         OnLose?.Invoke();
+    }
+
+    private void SaveBest()
+    {
+        if (Score > BestScore)
+        {
+            BestScore = Score;
+            PlayerPrefs.SetInt(BestScoreKey, BestScore);
+            PlayerPrefs.Save();
+        }
     }
 
     public void Restart()

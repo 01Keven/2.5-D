@@ -22,6 +22,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject losePanel;
     [SerializeField] private GameObject pausePanel;
 
+    [Header("Fim de jogo (opcional)")]
+    [Tooltip("Texto dentro do LosePanel que mostra os pontos e o recorde.")]
+    [SerializeField] private TextMeshProUGUI finalScoreText;
+
     private Coroutine messageRoutine;
     private bool isPaused;
 
@@ -72,8 +76,13 @@ public class UIManager : MonoBehaviour
     // ---------- HUD ----------
     private void UpdateScore(int score)
     {
-        if (scoreText != null)
-            scoreText.text = "Pontos: " + score + " / " + GameManager.Instance.TargetScore;
+        if (scoreText == null) return;
+
+        GameManager gm = GameManager.Instance;
+        // Modo infinito: só mostra os pontos. Com meta: "Pontos: 25 / 100".
+        scoreText.text = gm.IsEndless
+            ? "Pontos: " + score
+            : "Pontos: " + score + " / " + gm.TargetScore;
     }
 
     private void UpdateTimer(float time)
@@ -124,12 +133,21 @@ public class UIManager : MonoBehaviour
     // ---------- Painéis ----------
     private void ShowWin()
     {
+        UpdateFinalScore();
         if (winPanel != null) winPanel.SetActive(true);
     }
 
     private void ShowLose()
     {
+        UpdateFinalScore();
         if (losePanel != null) losePanel.SetActive(true);
+    }
+
+    private void UpdateFinalScore()
+    {
+        if (finalScoreText == null) return;
+        GameManager gm = GameManager.Instance;
+        finalScoreText.text = "Pontos: " + gm.Score + "\nRecorde: " + gm.BestScore;
     }
 
     private void TogglePause()
