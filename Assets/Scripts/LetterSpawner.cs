@@ -60,7 +60,7 @@ public class LetterSpawner : MonoBehaviour
     // Quantas cartas faltam para chegar em "lettersInPlay".
     private int MissingLetters()
     {
-        int inWorld = FindObjectsByType<LetterPickup>(FindObjectsSortMode.None).Length;
+        int inWorld = FindObjectsByType<LetterPickup>().Length;
         int inBag = InventorySystem.Instance != null ? InventorySystem.Instance.Letters.Count : 0;
         return Mathf.Max(0, lettersInPlay - inWorld - inBag);
     }
@@ -84,7 +84,7 @@ public class LetterSpawner : MonoBehaviour
     {
         if (spawnPointsParent == null || spawnPointsParent.childCount == 0) return null;
 
-        LetterPickup[] letters = FindObjectsByType<LetterPickup>(FindObjectsSortMode.None);
+        LetterPickup[] letters = FindObjectsByType<LetterPickup>();
 
         List<Transform> good = new List<Transform>();
         List<Transform> all = new List<Transform>();
