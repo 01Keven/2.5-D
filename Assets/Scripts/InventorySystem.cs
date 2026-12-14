@@ -24,6 +24,14 @@ public class InventorySystem : MonoBehaviour
         Instance = this;
     }
 
+    // O carteiro está carregando alguma carta para esta casa? (usado pelo marcador e pela seta)
+    public bool HasLetterFor(string houseId)
+    {
+        for (int i = 0; i < letters.Count; i++)
+            if (letters[i].DestinationId == houseId) return true;
+        return false;
+    }
+
     // COLETA
     public bool TryAdd(LetterData letter)
     {

@@ -8,6 +8,8 @@ public class DeliveryZone : MonoBehaviour
 
     private bool playerInside;
 
+    public string HouseId => houseId;
+
     private void Reset()
     {
         GetComponent<Collider>().isTrigger = true;
