@@ -5,29 +5,23 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class DogEnemy : MonoBehaviour
 {
-    [Header("Velocidades")]
     [SerializeField] private float patrolSpeed = 2f;
-    [SerializeField] private float chaseSpeed = 4.5f;   // menor que a do carteiro (6)
+    [SerializeField] private float chaseSpeed = 4.5f;   
 
-    [Header("Patrulha e detecção")]
-    [SerializeField] private Vector3 patrolDirection = Vector3.right; // eixo de ida e volta (no chão)
+    [SerializeField] private Vector3 patrolDirection = Vector3.right; 
     [SerializeField] private float patrolDistance = 3f;
     [SerializeField] private float detectRange = 7f;
     [SerializeField] private float loseInterestRange = 10f;
 
-    [Header("Ataque")]
     [SerializeField] private float attackCooldown = 1.5f;
 
-    [Header("Obstáculos (casas, cercas)")]
-    [SerializeField] private LayerMask obstacleLayer;          // layer "Obstacle". Vazio = não checa.
+    [SerializeField] private LayerMask obstacleLayer;       
     [SerializeField] private float obstacleCheckDistance = 0.8f;
 
-    [Header("Bordas (água, buracos) - opcional")]
-    [SerializeField] private LayerMask groundLayer;            // layer "Ground". Vazio = não checa.
+    [SerializeField] private LayerMask groundLayer;         
     [SerializeField] private float ledgeCheckOffset = 0.6f;
     [SerializeField] private float ledgeCheckDistance = 1.5f;
 
-    [Header("Visual (sprite 2D)")]
     [SerializeField] private Transform visual;
     [SerializeField] private bool spriteFacesRight = true;
 
@@ -98,7 +92,6 @@ public class DogEnemy : MonoBehaviour
         rb.linearVelocity = new Vector3(dir.x * speed, rb.linearVelocity.y, dir.z * speed);
         if (dir.sqrMagnitude > 0.01f) Face(dir);
 
-        // Animação: corre quando está se movendo, idle quando parado (ex.: na parede).
         if (spriteAnimator != null) spriteAnimator.SetMoving(speed > 0.01f && dir.sqrMagnitude > 0.01f);
     }
 
@@ -106,7 +99,6 @@ public class DogEnemy : MonoBehaviour
     {
         if (dir.sqrMagnitude < 0.0001f) return true;
 
-        // Parede / casa / cerca à frente?
         if (obstacleLayer.value != 0)
         {
             Vector3 o = transform.position + Vector3.up * 0.3f;
@@ -114,7 +106,6 @@ public class DogEnemy : MonoBehaviour
                 return false;
         }
 
-        // Chão à frente? (evita cair em água/buraco)
         if (groundLayer.value != 0)
         {
             Vector3 o = transform.position + dir * ledgeCheckOffset + Vector3.up * 0.5f;

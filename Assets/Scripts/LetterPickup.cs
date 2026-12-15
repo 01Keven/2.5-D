@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// Carta no mundo (prefab "Letter").
-// - Carteiro encosta: coleta (se tiver slot livre).
-// - Carta no chão (dropada) + cachorro encosta: carta some e perde pontos.
 [RequireComponent(typeof(Rigidbody))]
 public class LetterPickup : MonoBehaviour
 {

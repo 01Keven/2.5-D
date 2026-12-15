@@ -2,32 +2,23 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-// HUD, slots do inventário e painéis de pausa / vitória / derrota.
-// Vai no GameObject "UIManager" (ou no Canvas) da cena Game.
+
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
-    [Header("HUD")]
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private TextMeshProUGUI messageText;
     [SerializeField] private TextMeshProUGUI promptText;
 
-    [Header("Inventário")]
     [SerializeField] private InventorySlotUI[] slots;
 
-    [Header("Painéis")]
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject losePanel;
     [SerializeField] private GameObject pausePanel;
-    [SerializeField] public GameObject menuPanel;
+    [SerializeField] public GameObject menuPanel; // opcional: é escondido ao iniciar a partida
 
-    [Header("Comeaçar")]
-    [SerializeField] public bool jogoInicio = false;
-
-    [Header("Fim de jogo (opcional)")]
-    [Tooltip("Texto dentro do LosePanel que mostra os pontos e o recorde.")]
     [SerializeField] private TextMeshProUGUI finalScoreText;
 
     private Coroutine messageRoutine;
@@ -36,17 +27,11 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        Time.timeScale = 0f;
-        if (menuPanel != null) menuPanel.SetActive(true);
     }
 
     private void Start()
     {
-        if (jogoInicio) return;
-        jogoInicio = true;
-        menuPanel.SetActive(false);
-        Time.timeScale = 1f;
-
+        
         GameManager gm = GameManager.Instance;
         gm.OnScoreChanged += UpdateScore;
         gm.OnTimeChanged += UpdateTimer;
@@ -59,11 +44,14 @@ public class UIManager : MonoBehaviour
         UpdateTimer(gm.TimeRemaining);
         RefreshInventory();
 
+        if (menuPanel != null) menuPanel.SetActive(false);
         if (winPanel != null) winPanel.SetActive(false);
         if (losePanel != null) losePanel.SetActive(false);
         if (pausePanel != null) pausePanel.SetActive(false);
         if (messageText != null) messageText.text = "";
         HidePrompt();
+
+        Time.timeScale = 1f;
     }
 
     private void OnDestroy()
@@ -84,13 +72,11 @@ public class UIManager : MonoBehaviour
         if (GameInput.PauseDown()) TogglePause();
     }
 
-    // ---------- HUD ----------
     private void UpdateScore(int score)
     {
         if (scoreText == null) return;
 
         GameManager gm = GameManager.Instance;
-        // Modo infinito: só mostra os pontos. Com meta: "Pontos: 25 / 100".
         scoreText.text = gm.IsEndless
             ? "Pontos: " + score
             : "Pontos: " + score + " / " + gm.TargetScore;
@@ -129,7 +115,6 @@ public class UIManager : MonoBehaviour
         if (promptText != null) promptText.gameObject.SetActive(false);
     }
 
-    // ---------- Inventário ----------
     private void RefreshInventory()
     {
         InventorySystem inv = InventorySystem.Instance;
@@ -141,12 +126,6 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    // ---------- Painéis ----------
-
-    private void ShowMenu()
-    {
-        if (menuPanel != null) menuPanel.SetActive(true);
-    }
     private void ShowWin()
     {
         UpdateFinalScore();
@@ -174,7 +153,6 @@ public class UIManager : MonoBehaviour
         if (pausePanel != null) pausePanel.SetActive(isPaused);
     }
 
-    // ---------- Botões (ligar no OnClick) ----------
     public void OnResumeClicked() { if (isPaused) TogglePause(); }
     public void OnRestartClicked() { GameManager.Instance.Restart(); }
     public void OnMenuClicked() { GameManager.Instance.GoToMenu(); }

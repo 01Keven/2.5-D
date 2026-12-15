@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Área (Is Trigger) bem embaixo do mapa. Quem cair nela volta ao início.
-// Serve de "rede de segurança" caso o carteiro escape do cenário (ou caia em um buraco/lago).
+
 [RequireComponent(typeof(Collider))]
 public class FallZone : MonoBehaviour
 {
