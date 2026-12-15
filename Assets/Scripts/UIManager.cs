@@ -21,6 +21,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject losePanel;
     [SerializeField] private GameObject pausePanel;
+    [SerializeField] public GameObject menuPanel;
+
+    [Header("Comeaçar")]
+    [SerializeField] public bool jogoInicio = false;
 
     [Header("Fim de jogo (opcional)")]
     [Tooltip("Texto dentro do LosePanel que mostra os pontos e o recorde.")]
@@ -32,10 +36,17 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        Time.timeScale = 0f;
+        if (menuPanel != null) menuPanel.SetActive(true);
     }
 
     private void Start()
     {
+        if (jogoInicio) return;
+        jogoInicio = true;
+        menuPanel.SetActive(false);
+        Time.timeScale = 1f;
+
         GameManager gm = GameManager.Instance;
         gm.OnScoreChanged += UpdateScore;
         gm.OnTimeChanged += UpdateTimer;
@@ -131,6 +142,11 @@ public class UIManager : MonoBehaviour
     }
 
     // ---------- Painéis ----------
+
+    private void ShowMenu()
+    {
+        if (menuPanel != null) menuPanel.SetActive(true);
+    }
     private void ShowWin()
     {
         UpdateFinalScore();
