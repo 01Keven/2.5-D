@@ -1,18 +1,12 @@
 using UnityEngine;
 
-// NOVO. Animação de sprites (idle e correr) sem precisar do Animator.
-// Vai no filho "Visual" do carteiro e do cachorro (o objeto que tem o SpriteRenderer).
-// O PlayerController e o DogEnemy ligam e desligam a corrida sozinhos.
+
 [RequireComponent(typeof(SpriteRenderer))]
 public class SpriteAnimator : MonoBehaviour
 {
-    [Header("Frames")]
-    [Tooltip("Parado. Pode ter só 1 sprite. Se ficar vazio, usa o primeiro frame de corrida.")]
     [SerializeField] private Sprite[] idleFrames;
-    [Tooltip("Correndo. Arraste os frames na ordem da animação.")]
     [SerializeField] private Sprite[] runFrames;
 
-    [Header("Velocidade")]
     [SerializeField] private float idleFps = 4f;
     [SerializeField] private float runFps = 10f;
 
@@ -27,7 +21,6 @@ public class SpriteAnimator : MonoBehaviour
         ApplyFrame();
     }
 
-    // Chamado pelo PlayerController / DogEnemy.
     public void SetMoving(bool moving)
     {
         if (moving == isMoving) return;
@@ -59,14 +52,13 @@ public class SpriteAnimator : MonoBehaviour
     {
         if (isMoving) return (runFrames != null && runFrames.Length > 0) ? runFrames : idleFrames;
         if (idleFrames != null && idleFrames.Length > 0) return idleFrames;
-        return runFrames; // sem idle: usa o frame 0 da corrida (ver ApplyFrame)
+        return runFrames; 
     }
 
     private void ApplyFrame()
     {
         if (sr == null) return;
 
-        // Parado sem idle definido: fica no primeiro frame de corrida, sem animar.
         if (!isMoving && (idleFrames == null || idleFrames.Length == 0))
         {
             if (runFrames != null && runFrames.Length > 0) sr.sprite = runFrames[0];

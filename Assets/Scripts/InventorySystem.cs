@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Inventário do carteiro: lista de cartas com número máximo de slots.
-// Vai no GameObject "InventorySystem" da cena Game.
+
 public class InventorySystem : MonoBehaviour
 {
     public static InventorySystem Instance { get; private set; }
@@ -24,7 +23,6 @@ public class InventorySystem : MonoBehaviour
         Instance = this;
     }
 
-    // O carteiro está carregando alguma carta para esta casa? (usado pelo marcador e pela seta)
     public bool HasLetterFor(string houseId)
     {
         for (int i = 0; i < letters.Count; i++)
@@ -32,7 +30,6 @@ public class InventorySystem : MonoBehaviour
         return false;
     }
 
-    // COLETA
     public bool TryAdd(LetterData letter)
     {
         if (letter == null || !HasSpace) return false;
@@ -41,7 +38,6 @@ public class InventorySystem : MonoBehaviour
         return true;
     }
 
-    // USO: entrega a carta que tem o destino dessa casa.
     public bool TryDeliver(string houseId, out LetterData delivered)
     {
         for (int i = 0; i < letters.Count; i++)
@@ -58,7 +54,7 @@ public class InventorySystem : MonoBehaviour
         return false;
     }
 
-    // O cachorro pegou o carteiro: a última carta cai no chão.
+    // O cachorro pegou o carteiro: a última carta cai no cho
     public void DropOne(Vector3 position)
     {
         if (letters.Count == 0) return;
@@ -73,7 +69,7 @@ public class InventorySystem : MonoBehaviour
         LetterPickup pickup = go.GetComponent<LetterPickup>();
         if (pickup != null) pickup.Setup(letter, true);
 
-        // A carta salta um pouco para um lado qualquer do chão.
+        // A carta salta um pouco para um lado qualquer do chao
         Rigidbody rb = go.GetComponent<Rigidbody>();
         if (rb != null)
         {

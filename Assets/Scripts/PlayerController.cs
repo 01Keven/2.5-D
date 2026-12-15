@@ -1,23 +1,19 @@
 using System.Collections;
 using UnityEngine;
 
-// Movimento no chão (plano XZ), relativo à câmera, e reação ao cachorro.
-// Vai no GameObject "Player" (a origem do objeto fica nos PÉS do carteiro).
+
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
 {
-    [Header("Movimento")]
     [SerializeField] private float moveSpeed = 6f;
 
-    [Header("Dano (cachorro)")]
     [SerializeField] private float knockbackTime = 0.25f;
     [SerializeField] private Vector2 knockbackForce = new Vector2(6f, 3f); // x = para os lados, y = para cima
     [SerializeField] private float invulnerableTime = 1.5f;
 
-    [Header("Visual (sprite 2D)")]
-    [SerializeField] private Transform visual;              // filho "Visual" (com SpriteRenderer + BillboardSprite)
-    [SerializeField] private bool spriteFacesRight = true;  // o desenho original olha para a direita?
-    [SerializeField] private Renderer[] blinkRenderers;     // o que pisca quando invulnerável
+    [SerializeField] private Transform visual;             
+    [SerializeField] private bool spriteFacesRight = true;  
+    [SerializeField] private Renderer[] blinkRenderers;    
 
     private Rigidbody rb;
     private Vector3 moveDir;
@@ -39,7 +35,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (Time.timeScale == 0f) return; // pausado ou fim de jogo
+        if (Time.timeScale == 0f) return; 
 
         bool canControl = !isKnocked && (GameManager.Instance == null || GameManager.Instance.IsPlaying);
 
@@ -47,7 +43,6 @@ public class PlayerController : MonoBehaviour
 
         if (moveDir.sqrMagnitude > 0.01f) Face(moveDir);
 
-        // Animação: corre quando está andando, idle quando parado.
         if (spriteAnimator != null) spriteAnimator.SetMoving(moveDir.sqrMagnitude > 0.01f);
     }
 
@@ -58,8 +53,7 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector3(moveDir.x * moveSpeed, rb.linearVelocity.y, moveDir.z * moveSpeed);
     }
 
-    // Converte o input (A/D/W/S) em direção no chão, usando para onde a câmera olha.
-    // Assim "W" é sempre "para o fundo da tela", mesmo se você girar a câmera.
+   
     private Vector3 CameraRelative(Vector2 input)
     {
         if (input == Vector2.zero) return Vector3.zero;
@@ -82,7 +76,6 @@ public class PlayerController : MonoBehaviour
         return Vector3.ClampMagnitude(dir, 1f);
     }
 
-    // Espelha o sprite conforme o lado da TELA para onde o carteiro anda.
     private void Face(Vector3 worldDir)
     {
         float side = BillboardSprite.ScreenSign(worldDir);
@@ -93,7 +86,6 @@ public class PlayerController : MonoBehaviour
         v.localScale = new Vector3(Mathf.Abs(visualStartScale.x) * sign, visualStartScale.y, visualStartScale.z);
     }
 
-    // Chamado pelo cachorro quando encosta no carteiro.
     public void TakeHit(Vector3 sourcePosition)
     {
         if (IsInvulnerable) return;
@@ -105,11 +97,9 @@ public class PlayerController : MonoBehaviour
         IsInvulnerable = true;
         isKnocked = true;
 
-        // A carta cai no chão.
         if (InventorySystem.Instance != null)
             InventorySystem.Instance.DropOne(transform.position);
 
-        // Empurrão para longe do cachorro (só no plano do chão) + um pulinho.
         Vector3 away = transform.position - sourcePosition;
         away.y = 0f;
         if (away.sqrMagnitude < 0.0001f) away = Vector3.back;
@@ -120,7 +110,6 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSeconds(knockbackTime);
         isKnocked = false;
 
-        // Fica piscando enquanto está invulnerável.
         float elapsed = 0f;
         bool visible = true;
         while (elapsed < invulnerableTime)
@@ -142,7 +131,6 @@ public class PlayerController : MonoBehaviour
             if (r != null) r.enabled = value;
     }
 
-    // Chamado pela FallZone.
     public void Respawn()
     {
         StopAllCoroutines();

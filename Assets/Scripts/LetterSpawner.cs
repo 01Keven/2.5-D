@@ -1,26 +1,21 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// NOVO. Mantém sempre um número de cartas "em jogo" (no mapa + na mochila).
-// Quando o carteiro entrega uma carta (ou o cachorro destrói uma), uma carta nova surge
-// em um ponto aleatório. Vai em um objeto vazio "LetterSpawner" da cena Game.
+
 public class LetterSpawner : MonoBehaviour
 {
-    [Header("Cartas")]
-    [SerializeField] private GameObject letterPrefab;      // o prefab "Letter"
-    [SerializeField] private LetterData[] letterTypes;     // Carta_Azul, Carta_Verde, Carta_Vermelha...
-    [SerializeField] private int lettersInPlay = 2;        // quantas cartas existem ao mesmo tempo (mapa + mochila)
+    [SerializeField] private GameObject letterPrefab;      
+    [SerializeField] private LetterData[] letterTypes;    
+    [SerializeField] private int lettersInPlay = 2;       
 
-    [Header("Pontos de surgimento")]
-    [Tooltip("Objeto vazio cujos FILHOS são os pontos onde as cartas podem surgir.")]
+   
     [SerializeField] private Transform spawnPointsParent;
-    [SerializeField] private float minDistanceFromPlayer = 8f;   // não surge em cima do carteiro
+    [SerializeField] private float minDistanceFromPlayer = 8f;   
     [SerializeField] private float minDistanceFromOtherLetters = 2f;
     [SerializeField] private float spawnHeight = 0.1f;
 
-    [Header("Ritmo")]
-    [SerializeField] private float checkInterval = 0.5f;  // de quanto em quanto tempo confere se falta carta
-    [SerializeField] private float spawnDelay = 1f;       // espera antes de surgir a carta nova
+    [SerializeField] private float checkInterval = 0.5f;  
+    [SerializeField] private float spawnDelay = 1f;     
 
     private Transform player;
     private float nextCheck;
@@ -57,7 +52,6 @@ public class LetterSpawner : MonoBehaviour
         if (MissingLetters() > 0) pendingSpawnAt = Time.time + spawnDelay;
     }
 
-    // Quantas cartas faltam para chegar em "lettersInPlay".
     private int MissingLetters()
     {
         int inWorld = FindObjectsByType<LetterPickup>().Length;
@@ -79,7 +73,6 @@ public class LetterSpawner : MonoBehaviour
         if (pickup != null) pickup.Setup(data, false);
     }
 
-    // Sorteia um ponto longe do carteiro e das outras cartas. Se não houver, aceita qualquer um.
     private Transform PickSpawnPoint()
     {
         if (spawnPointsParent == null || spawnPointsParent.childCount == 0) return null;
@@ -117,7 +110,6 @@ public class LetterSpawner : MonoBehaviour
         return v;
     }
 
-    // Mostra os pontos de surgimento na Scene (bolinhas amarelas).
     private void OnDrawGizmos()
     {
         if (spawnPointsParent == null) return;

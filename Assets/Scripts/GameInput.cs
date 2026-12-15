@@ -3,8 +3,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 #endif
 
-// Classe estática (NÃO vai em nenhum GameObject).
-// Funciona tanto com o New Input System quanto com o Input Manager antigo.
 public static class GameInput
 {
     // A/D ou setas esquerda/direita
@@ -22,7 +20,7 @@ public static class GameInput
 #endif
     }
 
-    // NOVO: W/S ou setas cima/baixo (andar "para o fundo" e "para a frente" da tela)
+    
     public static float Vertical()
     {
 #if ENABLE_INPUT_SYSTEM
@@ -37,7 +35,6 @@ public static class GameInput
 #endif
     }
 
-    // NOVO: movimento completo (x = esquerda/direita, y = fundo/frente)
     public static Vector2 Move()
     {
         return new Vector2(Horizontal(), Vertical());

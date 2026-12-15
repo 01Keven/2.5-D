@@ -1,10 +1,10 @@
 using UnityEngine;
 
-// Área (Is Trigger) na porta da casa. Aperte E dentro dela para entregar a carta.
 [RequireComponent(typeof(Collider))]
 public class DeliveryZone : MonoBehaviour
 {
-    [SerializeField] private string houseId = "Casa_01"; // igual ao destinationId da LetterData
+    [SerializeField] private string houseId = "Casa_01"; 
+    // igual ao destinationId da LetterData
 
     private bool playerInside;
 

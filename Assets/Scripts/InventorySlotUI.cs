@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Um slot da mochila na HUD. Vai em cada Slot_1, Slot_2, Slot_3.
 public class InventorySlotUI : MonoBehaviour
 {
     [SerializeField] private Image iconImage;

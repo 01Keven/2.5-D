@@ -1,35 +1,44 @@
 using UnityEngine;
-using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 
-// Liga a Timeline ao fluxo do jogo: quando a cutscene termina (ou é pulada), carrega a cena Game.
-// Vai no mesmo GameObject do PlayableDirector, na cena Cutscene.
-[RequireComponent(typeof(PlayableDirector))]
+
 public class CutsceneController : MonoBehaviour
 {
     [SerializeField] private string nextSceneName = "Game";
 
-    private PlayableDirector director;
+    private VideoPlayer video;
     private bool loading;
 
     private void Awake()
     {
-        director = GetComponent<PlayableDirector>();
-        director.stopped += OnCutsceneStopped; // só dispara se o Wrap Mode = None
+        Time.timeScale = 1f;
+
+        video = GetComponent<VideoPlayer>();
+        video.playOnAwake = false;
+        video.isLooping = false;
+        video.loopPointReached += OnVideoFinished; // dispara quando o vídeo chega ao fim
+        video.errorReceived += OnVideoError;
     }
 
-    private void Update()
+    private void Start()
     {
-        if (GameInput.SkipDown()) LoadNext();
+        video.Play();
     }
 
-    private void OnCutsceneStopped(PlayableDirector d)
+    private void OnVideoFinished(VideoPlayer vp)
     {
         LoadNext();
     }
 
-    // Pode ser ligado a um botão "Pular".
-    public void LoadNext()
+    // Se o vídeo falhar, não deixa o jogador preso numa tela preta.
+    private void OnVideoError(VideoPlayer vp, string message)
+    {
+        Debug.LogError("Erro no vídeo da cutscene: " + message);
+        LoadNext();
+    }
+
+    private void LoadNext()
     {
         if (loading) return;
         loading = true;
@@ -38,6 +47,8 @@ public class CutsceneController : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (director != null) director.stopped -= OnCutsceneStopped;
+        if (video == null) return;
+        video.loopPointReached -= OnVideoFinished;
+        video.errorReceived -= OnVideoError;
     }
 }

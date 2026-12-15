@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// ScriptableObject: um "molde" de carta. Criar em:
-// Botão direito na pasta > Create > Jogo do Carteiro > Carta
+
 [CreateAssetMenu(fileName = "NovaCarta", menuName = "Jogo do Carteiro/Carta")]
 public class LetterData : ScriptableObject
 {

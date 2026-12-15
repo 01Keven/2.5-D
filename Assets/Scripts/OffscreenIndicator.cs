@@ -1,28 +1,17 @@
 using UnityEngine;
 
-// NOVO. Seta na TELA (UI) que aponta para a casa onde o carteiro deve entregar a carta.
-// - Aparece na borda da tela, apontando para o destino mais próximo.
-// - Só existe se o carteiro estiver carregando uma carta (usa os DeliveryMarker ativos).
-//
-// IMPORTANTE: este script vai no objeto "Canvas" (ou "HUD"), NUNCA na própria seta,
-// porque ele liga e desliga a seta.
 public class OffscreenIndicator : MonoBehaviour
 {
-    [Header("Seta (UI)")]
-    [SerializeField] private RectTransform arrow;        // Image da seta, filho do Canvas. Sprite apontando para CIMA.
-    [SerializeField] private float edgeMargin = 80f;     // distância da borda da tela
-    [Tooltip("Ajuste fino da rotação. O script espera um sprite apontando para CIMA. " +
-             "Se a seta aponta ao contrário, ponha 180. Se aponta 90° errado, ponha 90 ou -90.")]
+    [SerializeField] private RectTransform arrow;       
+    [SerializeField] private float edgeMargin = 80f;   
+  
     [SerializeField] private float rotationOffset = 0f;
-    [Tooltip("Marque só se a seta ficar na borda OPOSTA da tela (lado contrário ao da casa).")]
     [SerializeField] private bool invertPosition = false;
 
-    [Header("Comportamento")]
     [SerializeField] private bool hideWhenTargetVisible = true; // some quando a casa já aparece na tela
     [Range(0.5f, 1f)]
-    [SerializeField] private float visibleArea = 0.92f;  // até onde conta como "na tela" (1 = borda exata)
+    [SerializeField] private float visibleArea = 0.92f;  
 
-    [Header("Pulsar (opcional)")]
     [SerializeField] private float pulseAmount = 0.1f;
     [SerializeField] private float pulseSpeed = 4f;
 
@@ -68,7 +57,6 @@ public class OffscreenIndicator : MonoBehaviour
 
         SetArrowActive(true);
 
-        // Posição do alvo em relação ao centro da tela, em unidades do Canvas.
         Vector2 size = canvasRect.rect.size;
         Vector2 pos = new Vector2((vp.x - 0.5f) * size.x, (vp.y - 0.5f) * size.y);
         if (vp.z < 0f) pos = -pos; // alvo atrás da câmera
@@ -77,7 +65,6 @@ public class OffscreenIndicator : MonoBehaviour
 
         Vector2 dir = pos.normalized;
 
-        // Leva a seta até a borda da tela, na direção do alvo.
         Vector2 half = size * 0.5f - new Vector2(edgeMargin, edgeMargin);
         float sx = Mathf.Abs(dir.x) > 0.0001f ? half.x / Mathf.Abs(dir.x) : float.MaxValue;
         float sy = Mathf.Abs(dir.y) > 0.0001f ? half.y / Mathf.Abs(dir.y) : float.MaxValue;
